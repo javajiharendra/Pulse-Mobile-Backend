@@ -1,11 +1,13 @@
-# Pulse – Mobile + Backend Engineering Assessment
+# Pulse – Mobile & Backend Application
 
 ## Project Overview
+
 Pulse is a simulated paid audio-call application built using React Native, Expo, TypeScript, Node.js, and Express.
 
-Users can log in using mock OTP authentication, manage wallet balance, add mock money, and make simulated paid calls with listener Asha.
+Users can log in using mock OTP authentication, manage their wallet balance, add mock money, and make simulated paid calls with listener Asha.
 
 ## Technology Stack
+
 - React Native
 - Expo
 - TypeScript
@@ -14,9 +16,10 @@ Users can log in using mock OTP authentication, manage wallet balance, add mock 
 - REST APIs
 
 ## Features
-- Mock OTP login
-- Wallet balance
-- Mock wallet top-up
+
+- Mock OTP authentication
+- Wallet balance management
+- Mock wallet top-ups
 - Listener listing
 - Start and end calls
 - ₹1 per started minute billing
@@ -25,6 +28,7 @@ Users can log in using mock OTP authentication, manage wallet balance, add mock 
 - Automatic call termination when wallet balance is insufficient
 
 ## Project Structure
+
 ```text
 Pulse/
 ├── mobile/
@@ -37,33 +41,54 @@ Pulse/
 └── NOTES.md
 ```
 
-## How to Run
+## Getting Started
 
-### Backend
+### 1. Backend Setup
+
 ```bash
 cd backend
 npm install
 npm run dev
 ```
 
-### Mobile
+The backend runs on port 4000.
+
+### 2. Mobile Setup
+
 Open another terminal:
+
 ```bash
 cd mobile
 npm install
+```
+
+Create a `.env` file inside the `mobile` directory:
+
+```env
+EXPO_PUBLIC_API_URL=http://YOUR_LAPTOP_IP:4000
+```
+
+Replace `YOUR_LAPTOP_IP` with your laptop's local Wi-Fi IPv4 address.
+
+Start the Expo application:
+
+```bash
 npx expo start
 ```
 
-Scan the QR code using Expo Go on your Android phone.
+Scan the QR code using Expo Go on your Android device.
 
-Ensure your phone and laptop are connected to the same Wi-Fi network. Update the API address in `App.tsx` if your laptop's IP address changes.
+Ensure your laptop and phone are connected to the same Wi-Fi network.
+
+**Note:** Keep the `.env` file private. Do not commit it to GitHub.
 
 ## Test Account
-Phone: `+910000000001`
 
-The development OTP is returned by the backend.
+- Phone: `+910000000001`
+- The development OTP is returned by the backend.
 
 ## Billing Logic
+
 - ₹1 is charged when a call starts.
 - Each newly started minute costs another ₹1.
 - Heartbeats track call duration.
@@ -71,11 +96,8 @@ The development OTP is returned by the backend.
 - Calls automatically end when the wallet cannot cover the next minute.
 
 ## Limitations
+
 - Wallet and call data are stored in memory.
 - Data resets when the backend restarts.
 - OTP, payments, and calls are simulated.
-- No real audio or payment integration is included.
-
-## Assessment
-Pulse Mobile + Backend Engineering Assessment  
-Assessment ID: `KNV-ENG-2026-001`
+- Real audio and payment integrations are not included.
