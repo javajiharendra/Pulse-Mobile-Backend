@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 
-const API_BASE = "http://172.22.3.200:4000";
+const API_BASE = process.env.EXPO_PUBLIC_API_URL;
 
 export default function App() {
   const [phone, setPhone] = useState("+910000000001");
@@ -321,7 +321,7 @@ export default function App() {
         {loading && <ActivityIndicator size="large" />}
 
         <Text style={styles.footer}>
-          Pulse Mobile Engineering Assessment
+          Your Connection, Your Pulse.
         </Text>
       </ScrollView>
     </View>
